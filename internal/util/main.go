@@ -10,7 +10,6 @@ import (
 )
 
 const (
-	URLF  = "https://adventofcode.com/2026/day/%d/input"
 	PATHF = "data/%d/%sdata.txt"
 )
 
