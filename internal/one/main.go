@@ -7,7 +7,7 @@ import (
 )
 
 func Run() {
-	bytes := util.GetInputForDay(1)
+	bytes := util.GetInputForDay(1, false)
 	lines := util.ByteSliceToInt(bytes)
 
 	occurrences := make([]util.KV, 0)
@@ -22,16 +22,20 @@ func Run() {
 	}
 
 	// a1
-	//slices.SortFunc(occurrences, func(a, b util.KV) int { return b.Value - a.Value })
-	// a2
-	slices.SortFunc(occurrences, func(a, b util.KV) int { return a.Value - b.Value })
-
+	slices.SortFunc(occurrences, func(a, b util.KV) int { return b.Value - a.Value })
 	highest := occurrences[:3]
 	total := 1
-
 	for _, i := range highest {
 		total *= i.Key
 	}
+	log.Printf("D1A1: %d", total)
 
-	log.Print(total)
+	// a2
+	slices.SortFunc(occurrences, func(a, b util.KV) int { return a.Value - b.Value })
+	highest = occurrences[:3]
+	total = 1
+	for _, i := range highest {
+		total *= i.Key
+	}
+	log.Printf("D1A1: %d", total)
 }
