@@ -1,11 +1,9 @@
 package main
 
-import (
-	"aoc2026/internal/one"
-	"aoc2026/internal/two"
-)
+import "aoc2026/internal/three"
 
 func main() {
-	one.Run()
-	two.Run()
+	//one.Run()
+	//two.Run()
+	three.Run()
 }
