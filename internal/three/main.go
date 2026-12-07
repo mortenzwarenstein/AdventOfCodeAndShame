@@ -3,7 +3,6 @@ package three
 import (
 	"aoc2026/internal/util"
 	"log"
-	"strings"
 )
 
 const (
@@ -17,7 +16,7 @@ func Run() {
 
 func RunOne() {
 	bytes := util.GetInputForDay(3, false)
-	matrix := SplitTextIntoSlice(string(bytes))
+	matrix := util.SplitTextIntoSlice(string(bytes))
 	totalSquareCount := 0
 	for y := range matrix {
 		for x := range matrix {
@@ -27,15 +26,6 @@ func RunOne() {
 		}
 	}
 	log.Printf("D3A1: %d squares", totalSquareCount)
-}
-
-func SplitTextIntoSlice(text string) [][]string {
-	lines := strings.Split(text, "\n")
-	matrix := make([][]string, len(lines))
-	for i, line := range lines {
-		matrix[i] = strings.Split(line, "")
-	}
-	return matrix
 }
 
 func CheckTreeSquares(matrix [][]string, x, y int) int {
@@ -66,7 +56,7 @@ func CheckTreeSquares(matrix [][]string, x, y int) int {
 
 func RunTwo() {
 	bytes := util.GetInputForDay(3, false)
-	matrix := SplitTextIntoSlice(string(bytes))
+	matrix := util.SplitTextIntoSlice(string(bytes))
 	totalSquareCount := 0
 	for y := range matrix {
 		for x := range matrix {

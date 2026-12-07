@@ -1,13 +1,12 @@
 package main
 
 import (
-	"aoc2026/internal/one"
-	"aoc2026/internal/three"
-	"aoc2026/internal/two"
+	"aoc2026/internal/four"
 )
 
 func main() {
-	one.Run()
-	two.Run()
-	three.Run()
+	//one.Run()
+	//two.Run()
+	//three.Run()
+	four.Run()
 }

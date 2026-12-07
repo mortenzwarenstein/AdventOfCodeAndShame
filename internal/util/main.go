@@ -51,3 +51,12 @@ func ByteSliceToInt(input []byte) []int {
 	}
 	return ints
 }
+
+func SplitTextIntoSlice(text string) [][]string {
+	lines := strings.Split(text, "\n")
+	matrix := make([][]string, len(lines))
+	for i, line := range lines {
+		matrix[i] = strings.Split(line, "")
+	}
+	return matrix
+}
