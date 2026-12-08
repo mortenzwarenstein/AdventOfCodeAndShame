@@ -9,22 +9,12 @@ import (
 )
 
 func Run() {
-	RunOne()
-	RunTwo()
-}
-
-func RunOne() {
 	b := util.GetInputForDay(5, false)
 	ops := strings.Split(string(b), " ")
 	total := findCombinationsForButton(ops, 0, make([]int64, 0), 3, 0)
-	log.Printf("Total sum %d", sumSlice(total))
-}
-
-func RunTwo() {
-	b := util.GetInputForDay(5, false)
-	ops := strings.Split(string(b), " ")
-	total := findCombinationsForButton(ops, 0, make([]int64, 0), 0, 0)
-	log.Printf("Total sum %d", sumSlice(total))
+	log.Printf("D5A1: %d", sumSlice(total))
+	total = findCombinationsForButton(ops, 0, make([]int64, 0), 0, 0)
+	log.Printf("D5A2: %d", sumSlice(total))
 }
 
 func findCombinationsForButton(buttons []string, num int64, allNums []int64, maxDepth, currentDepth int) []int64 {

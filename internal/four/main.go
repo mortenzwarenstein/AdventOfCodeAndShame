@@ -31,10 +31,9 @@ func RunOne() {
 			}
 			count++
 		}
-		//log.Printf("Sequence is %s (%d instructions)", strings.Join(searchSeq, ""), count)
 		total += count
 	}
-	log.Printf("Total was %d", total)
+	log.Printf("D4A1 %d", total)
 }
 
 func RunTwo() {
@@ -58,9 +57,8 @@ func RunTwo() {
 		}
 		count++
 
-		//log.Printf("Sequence is %s (%d instructions)", strings.Join(searchSeq, ""), count)
 	}
-	log.Printf("Total was %d", count)
+	log.Printf("D4A2: %d", count)
 }
 
 func checkIfCanSequence(line []string, sequence []string) bool {
