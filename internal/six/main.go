@@ -96,8 +96,73 @@ func RunOne() {
 	}
 
 	// We have the grid, now let's look for the correct orientation
+	RunTwo(grid)
 	log.Printf("D6A1: %d", grid[len(grid)/2][len(grid)/2].Lamp)
 
+}
+
+func RunTwo(lg LightGrid) {
+	correct := false
+	for !correct {
+		correct = orientationIsCorrect(lg)
+		if !correct {
+			lg = transpose(lg)
+			correct = orientationIsCorrect(lg)
+		}
+		if !correct {
+			slices.Reverse(lg)
+			correct = orientationIsCorrect(lg)
+		}
+	}
+	searchID := int64(2026)
+	x := -1
+	y := -1
+	for i, lightRow := range lg {
+		x = slices.IndexFunc(lightRow, func(l Light) bool {
+			return l.Lamp == searchID
+		})
+		if x >= 0 {
+			y = i
+			break
+		}
+	}
+	one := findLight(lg, 1)
+	log.Printf("D6A2: %d,%d", x+47-one.x, y+30-one.y)
+}
+
+type lightCoordinate struct {
+	x int
+	y int
+}
+
+func orientationIsCorrect(grid LightGrid) bool {
+	coords := []lightCoordinate{
+		{47, 30},
+		{29, 59},
+		{56, 35},
+	}
+
+	one := findLight(grid, 1)
+	for i, coord := range coords {
+		c := findLight(grid, int64(i+1))
+		// needs the offset since coords don't match grid
+		if c.x-one.x != coord.x-47 || c.y-one.y != coord.y-30 {
+			return false
+		}
+	}
+	return true
+}
+
+func transpose(lg LightGrid) LightGrid {
+	size := len(lg)
+	transposed := initGrid(size)
+
+	for i := range size {
+		for j := range size {
+			transposed[j][i] = lg[i][j]
+		}
+	}
+	return transposed
 }
 
 func lampsCanBeNeighbors(lamp int64, neighbor Light) bool {
@@ -176,16 +241,12 @@ func findConnectionIntsForLight(searchLight Light, lights []Light) []int64 {
 	return connections
 }
 
-func findConnectionsForLight(searchLight Light, lights []Light) []Light {
-	connections := make([]Light, 0)
-	for _, light := range lights {
-		if light.Lamp == searchLight.Lamp {
-			continue
-		}
-		i := slices.Index(light.Connections, searchLight.Lamp)
-		if i >= 0 {
-			connections = append(connections, light)
+func findLight(grid LightGrid, id int64) lightCoordinate {
+	for y, row := range grid {
+		x := slices.IndexFunc(row, func(l Light) bool { return l.Lamp == id })
+		if x >= 0 {
+			return lightCoordinate{x, y}
 		}
 	}
-	return connections
+	return lightCoordinate{}
 }
